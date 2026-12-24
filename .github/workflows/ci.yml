@@ -44,5 +44,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Break DNS in five ways and check the diagnosis
+      - name: Break DNS in several ways and check the diagnosis
         run: bash tests/containers.sh

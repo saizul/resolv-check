@@ -11,7 +11,7 @@ try() { # expected kinds, setup command, docker options...
   shift 2
   local got
   got=$(docker run --rm -v "$PWD/src:/src:ro" -e PYTHONPATH=/src -e PYTHONDONTWRITEBYTECODE=1 "$@" "$image" \
-    sh -c "$setup; python -m resolv_check --timeout 2 --json" |
+    sh -c "$setup; python -m resolv_check --timeout 2 --json || true" |
     python3 -c 'import json,sys; r=json.load(sys.stdin); print(r["lookup"], *[c["kind"] for c in r["causes"]])')
   if [ "$got" = "$expected" ]; then echo "ok    $expected"; else echo "FAIL  expected '$expected', got '$got'"; failed=1; fi
 }
